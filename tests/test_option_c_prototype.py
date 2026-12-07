@@ -340,8 +340,9 @@ class TestX402FastAPIAndMCP(unittest.TestCase):
                 self.assertEqual(rec_v1["transaction"], "0xsettled_tx_123")
                 self.assertEqual(rec_v1["txHash"], "0xsettled_tx_123")
 
-            # Verify server.json points to live Railway /mcp URL cleanly
+            # Verify server.json points to live Railway /mcp URL cleanly & passes registry length check
             srv_meta = json.loads((PROTOTYPE_ROOT / "server.json").read_text(encoding="utf-8"))
+            self.assertLessEqual(len(srv_meta["description"]), 100)
             self.assertEqual(
                 srv_meta["remotes"][0]["url"],
                 "https://balanced-youthfulness-production-7447efaa.up.railway.app/mcp",

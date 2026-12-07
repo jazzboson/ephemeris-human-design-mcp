@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+.mcpregistry*
 node_modules/
 data/de440s.bsp
 agpl_sidecar/
