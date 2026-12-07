@@ -1,0 +1,13 @@
+.git/
+__pycache__/
+*.pyc
+*.txt
+!requirements.txt
+tests/
+node_modules/
+data/de440s.bsp
+agpl_sidecar/
+.x402rc
+x402.windows.json
+windows_keystore_signer.mjs
+synastry_test_payload.json

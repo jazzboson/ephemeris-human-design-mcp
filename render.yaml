@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ephemeris-human-design-x402
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /v1/ping_sky
+    envVars:
+      - key: X402_MODE
+        value: facilitator
+      - key: X402_FACILITATOR_URL
+        value: https://x402.roundhouseai.io
+      - key: X402_NETWORK
+        value: base
+      - key: USDC_WALLET_ADDRESS
+        sync: false
