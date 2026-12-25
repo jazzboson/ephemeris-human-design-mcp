@@ -1,5 +1,7 @@
 # Null-Calibrated Ephemeris & Human Design x402 MCP
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/jazzboson-ephemeris-human-design-mcp-ztct4h?v=af3cec5debad586452fb2b83ba7c9519)](https://m8ven.ai/mcp/jazzboson-ephemeris-human-design-mcp-ztct4h?s=readme)
+
 100% MIT / NASA Public-Domain deterministic astronomy, statistical synastry & transit null-hypothesis calibration, and Human Design BodyGraph engine powered by **Skyfield + NASA JPL DE440s** (`de440s.bsp`), monetized per call via **Coinbase x402 (USDC on Base)** and exposed natively over **Streamable HTTP MCP** (`/mcp`) and **stdio MCP** (`mcp_stdio.py`).
 
 - **Live Endpoint:** `https://balanced-youthfulness-production-7447efaa.up.railway.app`
