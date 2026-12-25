@@ -44,7 +44,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
         "name": "ping_sky",
         "description": "Free discovery hook: returns current UTC Sun/Moon signs, phase angle, server health, and x402 pricing menu.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.00"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.00",
+        },
     },
     {
         "name": "natal_exact",
@@ -65,7 +71,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "detail_level": _DETAIL_LEVEL_PROP,
             },
         },
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.01"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.01",
+        },
     },
     {
         "name": "human_design",
@@ -82,7 +94,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "detail_level": _DETAIL_LEVEL_PROP,
             },
         },
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.02"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.02",
+        },
     },
     {
         "name": "transit_window",
@@ -104,7 +122,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "detail_level": _DETAIL_LEVEL_PROP,
             },
         },
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.02"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.02",
+        },
     },
     {
         "name": "synastry_null",
@@ -118,7 +142,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
             },
             "required": ["subjects"],
         },
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.05"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.05",
+        },
     },
     {
         "name": "relationship_dossier",
@@ -134,7 +164,13 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "detail_level": {"type": "string", "enum": ["compact", "full"], "default": "compact"},
             },
         },
-        "annotations": {"readOnlyHint": True, "x402PriceUsd": "$0.10"},
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+            "x402PriceUsd": "$0.10",
+        },
     },
 ]
 

@@ -8,20 +8,38 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:  # mcp 1.x fallback
+    from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 from .mcp_bridge import dispatch_tool
 
 mcp = FastMCP("Null-Calibrated Ephemeris & Human Design MCP")
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def ping_sky() -> Dict[str, Any]:
     """Free sky health check returning current UTC Sun/Moon positions and x402 pricing."""
     return dispatch_tool("ping_sky", {})
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def natal_exact(
     utc_iso: Optional[str] = None,
     date: Optional[str] = None,
@@ -45,7 +63,14 @@ def natal_exact(
     })
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def human_design(
     name: str = "Subject",
     utc_iso: Optional[str] = None,
@@ -62,7 +87,14 @@ def human_design(
     })
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def transit_window(
     utc_iso: Optional[str] = None,
     date: Optional[str] = None,
@@ -86,7 +118,14 @@ def transit_window(
     })
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def synastry_null(
     subjects: List[Dict[str, Any]],
     null_iterations: int = 500,
@@ -100,7 +139,14 @@ def synastry_null(
     })
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def relationship_dossier(
     subject_a: Optional[Dict[str, Any]] = None,
     subject_b: Optional[Dict[str, Any]] = None,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import asyncio
 import base64
 import datetime as dt
 import io
@@ -439,6 +440,48 @@ class TestX402FastAPIAndMCP(unittest.TestCase):
                 self.assertIn("Chiron", sc_body["asteroids"])
             else:
                 self.assertEqual(set(sc_body["unavailable"]), {"Chiron", "Ceres", "Juno"})
+
+    def test_mcp_tool_annotations_complete_and_boolean(self) -> None:
+        expected_tools = {
+            "ping_sky",
+            "natal_exact",
+            "human_design",
+            "transit_window",
+            "synastry_null",
+            "relationship_dossier",
+        }
+        expected_hints = {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        }
+
+        def _assert_tools_annotated(tools_list: list, source_label: str) -> None:
+            self.assertEqual({t["name"] for t in tools_list}, expected_tools, source_label)
+            for tool in tools_list:
+                ann = tool.get("annotations")
+                self.assertIsInstance(ann, dict, f"{source_label} {tool['name']} missing annotations")
+                for key, expected_val in expected_hints.items():
+                    self.assertIn(key, ann, f"{source_label} {tool['name']} missing {key}")
+                    self.assertIs(type(ann[key]), bool, f"{source_label} {tool['name']} {key} must be bool")
+                    self.assertIs(ann[key], expected_val, f"{source_label} {tool['name']} {key} mismatch")
+
+        r_list = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 10, "method": "tools/list", "params": {}})
+        self.assertEqual(r_list.status_code, 200)
+        _assert_tools_annotated(r_list.json()["result"]["tools"], "http /mcp tools/list")
+
+        r_wk = self.client.get("/.well-known/mcp.json")
+        self.assertEqual(r_wk.status_code, 200)
+        _assert_tools_annotated(r_wk.json()["tools"], "/.well-known/mcp.json")
+
+        from x402_ephemeris_prototype.mcp_stdio import mcp as stdio_mcp
+
+        stdio_tools = [
+            t.model_dump(by_alias=True, exclude_none=True)
+            for t in asyncio.run(stdio_mcp.list_tools())
+        ]
+        _assert_tools_annotated(stdio_tools, "stdio mcp.list_tools()")
 
 
 class TestTransitAndSynastryNullSpeed(unittest.TestCase):
